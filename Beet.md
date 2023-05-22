@@ -1,3 +1,8 @@
+1. [Input CSV format](#input-csv-format)
+2. [Instrumentation example](#instrumentation-example)
+   1. [Generation of declaration file](#generation-of-declaration-file)
+   1. [Generation of data trace file](#generation-of-data-trace-file)
+
 # Input CSV format
 
 This section describes the columns that every row of the CSV files must contain. Please refer to the `src/test/resources/examples` directory to see some examples.
