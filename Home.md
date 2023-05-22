@@ -1,2 +1,17 @@
 # Table of contents
-[[_TOC_]]
+1. [Beet](https://github.com/isa-group/Beet/wiki/Beet)
+   1. [Input CSV format](https://github.com/isa-group/Beet/wiki/Beet#input-csv-format)
+   1. [Instrumentation example](https://github.com/isa-group/Beet/wiki/Beet#instrumentation-example)
+	   1. [Generation of declaration file](https://github.com/isa-group/Beet/wiki/Beet#generation-of-declaration-file)
+	   1. [Generation of data trace file](https://github.com/isa-group/Beet/wiki/Beet#generation-of-data-trace-file)	 
+1. [Modified version of Daikon](https://github.com/isa-group/Beet/wiki/Modified-version-of-Daikon)
+	1. [Daikon](https://github.com/isa-group/Beet/wiki/Modified-version-of-Daikon#daikon)
+	1. [Invariants taxonomy](https://github.com/isa-group/Beet/wiki/Modified-version-of-Daikon#invariants-taxonomy)
+	1. [Daikon container configuration options](https://github.com/isa-group/Beet/wiki/Modified-version-of-Daikon#daikon-container-configuration-options)
+	1. [Modifications on Daikon](https://github.com/isa-group/Beet/wiki/Modified-version-of-Daikon#modifications-on-daikon)
+	   1. [Added invariants](https://github.com/isa-group/Beet/wiki/Modified-version-of-Daikon#added-invariants)
+	   1. [Disabled invariants](https://github.com/isa-group/Beet/wiki/Modified-version-of-Daikon#disabled-invariants)
+	   1. [Enabled invariants](https://github.com/isa-group/Beet/wiki/Modified-version-of-Daikon#enabled-invariants)
+	   1. [Changes in computeConfidence functions](https://github.com/isa-group/Beet/wiki/Modified-version-of-Daikon#changes-in-computeconfidence-functions)
+	   1. [Suppression of derived variables](https://github.com/isa-group/Beet/wiki/Modified-version-of-Daikon#suppression-of-derived-variables)
+	   1. [Invariants disabled in the default Daikon configuration](https://github.com/isa-group/Beet/wiki/Modified-version-of-Daikon#invariants-disabled-in-the-default-daikon-configuration)
