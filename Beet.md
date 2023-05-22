@@ -1,3 +1,5 @@
+# Table of contents
+
 1. [Input CSV format](#input-csv-format)
 2. [Instrumentation example](#instrumentation-example)
    1. [Generation of declaration file](#generation-of-declaration-file)
