@@ -16,11 +16,11 @@
 # Invariants taxonomy
 Overall, our customized version of Daikon supports a total of 105 distinct types of invariants for REST APIs, classified into five categories:
 
-- **Arithmetic comparisons** (48 invariants). Specify numerical bounds (e.g., `size(return.artists[]) >= 1`) and relations between numerical fields (e.g., `input.limit >= size(return.items[])`).
-- **Array properties** (23 invariants). Represent comparisons between arrays, such as subsets, supersets, or fields that are always member of an array (e.g., `return.hotel.hotelId in input.hotelIds[]`).
-- **Specific formats** (22 invariants). Specify restrictions regarding the expected format (e.g., `return.href is Url`) or length (e.g., `LENGTH(return.id)==22`) of string fields.
-- **Specific values** (9 invariants). Restrict the possible values of fields (e.g., `return.visibility one of {"public", "private"}`).
-- **String comparisons** (3 invariants). Specify relations between string fields, such as equality (e.g., `input.name == return.name`) or substrings (e.g., `input.id is a substring of return.href`).
+- **Arithmetic comparisons** ([48 invariants](https://github.com/isa-group/Beet/wiki/Arithmetic-comparisons-invariants)). Specify numerical bounds (e.g., `size(return.artists[]) >= 1`) and relations between numerical fields (e.g., `input.limit >= size(return.items[])`).
+- **Array properties** ([23 invariants](https://github.com/isa-group/Beet/wiki/Array-properties-invariants)). Represent comparisons between arrays, such as subsets, supersets, or fields that are always member of an array (e.g., `return.hotel.hotelId in input.hotelIds[]`).
+- **Specific formats** ([22 invariants](https://github.com/isa-group/Beet/wiki/Specific-formats-invariants)). Specify restrictions regarding the expected format (e.g., `return.href is Url`) or length (e.g., `LENGTH(return.id)==22`) of string fields.
+- **Specific values** ([9 invariants](https://github.com/isa-group/Beet/wiki/Specific-values-invariants)). Restrict the possible values of fields (e.g., `return.visibility one of {"public", "private"}`).
+- **String comparisons** ([3 invariants](https://github.com/isa-group/Beet/wiki/String-comparisons-invariants)). Specify relations between string fields, such as equality (e.g., `input.name == return.name`) or substrings (e.g., `input.id is a substring of return.href`).
 
 
 # Daikon container configuration options
