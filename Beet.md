@@ -76,7 +76,7 @@ When declaring an EXIT program point, it is necessary to include the input varia
 
 The output variables are found from line 5 of the Listing, where the object `return`, which contains all the fields of the response as properties, is found. Note that, in this case, its var-kind is return instead of variable.
 
-As mentioned in describing the format of the response in the illustrative example, the `items` property of the response (`return.items` in the declaration file), is an array of object-like elements, each of which represents a song or track. When specifying an array property in a declaration, it is necessary to use two variables, one of type object represented by a hashcode that acts as a pointer (lines 19-23), and one of type array containing the array elements (lines 24-29).
+As mentioned when describing the format of the response in the illustrative example, the `items` property of the response (`return.items` in the declaration file), is an array of object-like elements, each of which represents a song or track. When specifying an array property in a declaration, it is necessary to use two variables, one of type object represented by a hashcode that acts as a pointer (lines 19-23), and one of type array containing the array elements (lines 24-29).
 
 The second variable, the one that defines the array elements, is declared as an array type (line 25), so it is necessary to specify that its dimensionality is not 0 (line 27), and its enclosing-var is the pointer (line 26). Since `return.items` is an array of objects, its representation will be an array of hashcodes (line 29).
 
