@@ -1,0 +1,52 @@
+This section enumerates all the invariants of the Arithmetic comparisons category. Please refer to 
+Section [5.5 Invariant list](https://plse.cs.washington.edu/daikon/download/doc/daikon.html#Invariant-list) of the Daikon user manual 
+for a description of each one of these invariants.
+
+1. **daikon.inv.unary.scalar.LowerBound**
+1. **daikon.inv.unary.scalar.LowerBoundFloat**
+1. **daikon.inv.unary.scalar.UpperBound**
+1. **daikon.inv.unary.scalar.UpperBoundFloat**
+1. **daikon.inv.unary.sequence.EltLowerBound**
+1. **daikon.inv.unary.sequence.EltUpperBound**
+1. **daikon.inv.unary.sequence.EltLowerBoundFloat**
+1. **daikon.inv.unary.sequence.EltUpperBoundFloat**
+1. **daikon.inv.binary.twoScalar.IntEqual**
+1. **daikon.inv.binary.twoScalar.IntLessThan**
+1. **daikon.inv.binary.twoScalar.IntGreaterThan**
+1. **daikon.inv.binary.twoScalar.IntLessEqual**
+1. **daikon.inv.binary.twoScalar.IntGreaterEqual**
+1. **daikon.inv.binary.twoScalar.FloatEqual**
+1. **daikon.inv.binary.twoScalar.FloatLessThan**
+1. **daikon.inv.binary.twoScalar.FloatGreaterThan**
+1. **daikon.inv.binary.twoScalar.FloatLessEqual**
+1. **daikon.inv.binary.twoScalar.FloatGreaterEqual**
+1. **daikon.inv.binary.twoSequence.SeqSeqIntEqual**
+1. **daikon.inv.binary.twoSequence.SeqSeqIntLessThan**
+1. **daikon.inv.binary.twoSequence.SeqSeqIntGreaterThan**
+1. **daikon.inv.binary.twoSequence.SeqSeqIntLessEqual**
+1. **daikon.inv.binary.twoSequence.SeqSeqIntGreaterEqual**
+1. **daikon.inv.binary.twoSequence.SeqSeqFloatEqual**
+1. **daikon.inv.binary.twoSequence.SeqSeqFloatLessThan**
+1. **daikon.inv.binary.twoSequence.SeqSeqFloatGreaterThan**
+1. **daikon.inv.binary.twoSequence.SeqSeqFloatLessEqual**
+1. **daikon.inv.binary.twoSequence.SeqSeqFloatGreaterEqual**
+1. **daikon.inv.binary.twoSequence.PairwiseIntEqual**
+1. **daikon.inv.binary.twoSequence.PairwiseIntLessThan**
+1. **daikon.inv.binary.twoSequence.PairwiseIntGreaterThan**
+1. **daikon.inv.binary.twoSequence.PairwiseIntLessEqual**
+1. **daikon.inv.binary.twoSequence.PairwiseIntGreaterEqual**
+1. **daikon.inv.binary.twoSequence.PairwiseFloatEqual**
+1. **daikon.inv.binary.twoSequence.PairwiseFloatLessThan**
+1. **daikon.inv.binary.twoSequence.PairwiseFloatGreaterThan**
+1. **daikon.inv.binary.twoSequence.PairwiseFloatLessEqual**
+1. **daikon.inv.binary.twoSequence.PairwiseFloatGreaterEqual**
+1. **daikon.inv.binary.sequenceScalar.SeqIntEqual**
+1. **daikon.inv.binary.sequenceScalar.SeqIntLessThan**
+1. **daikon.inv.binary.sequenceScalar.SeqIntGreaterThan**
+1. **daikon.inv.binary.sequenceScalar.SeqIntLessEqual**
+1. **daikon.inv.binary.sequenceScalar.SeqIntGreaterEqual**
+1. **daikon.inv.binary.sequenceScalar.SeqFloatEqual**
+1. **daikon.inv.binary.sequenceScalar.SeqFloatLessThan**
+1. **daikon.inv.binary.sequenceScalar.SeqFloatGreaterThan**
+1. **daikon.inv.binary.sequenceScalar.SeqFloatLessEqual**
+1. **daikon.inv.binary.sequenceScalar.SeqFloatGreaterEqual**
