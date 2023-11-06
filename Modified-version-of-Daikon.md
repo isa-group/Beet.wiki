@@ -38,7 +38,7 @@ This section describes the flags and configuration options available when runnin
 For instance, to run our modified version of Daikon suppressing the invariants of the Arithmetic comparisons category, we use the following command:
 
 ```
-docker run --rm -v C:\myUser\instrumentation:/files java -jar javalenzuela/daikon_modified.jar /files/declsFile.decls /files/dtraceFile.dtrace suppress_arithmetic_comparisons=true > invariants_without_arithmetic_comparisons.csv
+docker run --rm -v C:\myUser\instrumentation:/files javalenzuela/daikon_agora java -jar daikon_modified.jar /files/declsFile.decls /files/dtraceFile.dtrace suppress_arithmetic_comparisons=true > invariants_without_arithmetic_comparisons.csv
 ```
 
 # Modifications on Daikon
