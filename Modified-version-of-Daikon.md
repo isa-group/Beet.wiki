@@ -29,6 +29,7 @@ Overall, our customized version of Daikon supports a total of 105 distinct types
 This section describes the flags and configuration options available when running the provided Docker image containing our modified Daikon version.
 
 - **`use_modified_daikon_version`** (default: `true`): If true, the invariants will be detected using the modified version of Daikon proposed in our paper. If false, it will use the default version of Daikon, except for [13 types of invariants that were suppressed](https://github.com/isa-group/Beet/wiki/Modified-version-of-Daikon#invariants-disabled-in-the-default-daikon-configuration) to avoid a combinatorial explosion of reported invariants.
+- **use_agora_pp** (default: `true`). If true, the heuristic defined in section [Minimizing false positives](#minimizing-false-positives) for automatically suppressing false positives caused by invariants of the arithmetic comparison category is applied.
 - **`suppress_input_invariants`** (default: `true`): If true, the invariants that only affect input variables will not be reported.
 - **`suppress_arithmetic_comparisons`** (default: `false`): If true, the invariant of the Arithmetic comparisons category will not be reported.
 - **`suppress_string_comparisons`** (default: `false`): If true, the invariant of the String comparisons category will not be reported.
