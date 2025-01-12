@@ -5,3 +5,4 @@ for a description of each one of these invariants.
 1. **daikon.inv.binary.twoString.StringEqual**
 1. **daikon.inv.binary.twoString.StdString$SubString**
 1. **daikon.inv.binary.twoSequence.PairwiseStringEqual**
+1. **daikon.inv.binary.twoSequence.SeqSeqStringEqual**
