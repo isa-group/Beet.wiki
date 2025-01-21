@@ -28,7 +28,7 @@ A declaration file specifies the structure of all the points of a program, inclu
 
 To explain in detail the structure of a declaration file and exemplify the instrumentation process without showing redundant information, a simplified version of the "Get Album Tracks" operation of the Spotify API, shown in the Listing below, will be used as an example.
 
-![OAS example](https://i.imgur.com/HZbivGu.png)
+![OAS example](https://github.com/user-attachments/assets/c1fbc758-b5a2-4d99-b12e-9ccd633cd199)
 
 This operation receives parameters of different datatypes (`id` and `market` are strings, whereas `limit` is numeric) which are sent in different parts of the HTTP request (path and query). On the other hand, there are two possible types of response, each with its corresponding status code (lines 25 and 68).
 
@@ -36,11 +36,11 @@ The format of the response with code 200 illustrates the most common characteris
 
 The Listing below displays a JSON that follows the response format of the 200-code responses.
 
-![Example of JSON response](https://i.imgur.com/wAtftyf.png)
+![Example of JSON response](https://github.com/user-attachments/assets/77eba704-2826-4f88-97bf-41ee829d6696)
 
 Beet would use the OAS from specification to generate a declaration file containing the input and output formats for each of the operations. This declaration file would follow the structure shown in the Listing below.
 
-![Structure of declaration file](https://i.imgur.com/zHmmal0.png)
+![Structure of declaration file](https://github.com/user-attachments/assets/52ae3981-a602-4ee6-98bf-53fd4406a24a)
 
 The declaration file starts by specifying the version of the file format (line 1), followed by all the program points of the API to be instrumented (in this case, it will be only ENTER and EXIT program points). There will be at least one ENTER and EXIT program point for each response code; each property of type array of objects will have its own ENTER and EXIT program points.
 
@@ -50,7 +50,7 @@ Thus, for the program point that models inputs for which a valid output has been
 
 Program points representing inputs will have exactly the same structure, differing only by their name (line 1), the Listing below shows an example of an ENTER program point.
 
-![Example of ENTER program point](https://i.imgur.com/Z56NWgh.png)
+![Example of ENTER program point](https://github.com/user-attachments/assets/3d559b83-6657-40a2-ad3a-9a5db26d0ecc)
 
 Each program point begins with the specification of its name (line 1) followed by the type of program point (line 2). This is followed by the declarations of all variables involved in the program point. In this Listing, there is a variable of type object (`input`) that represents the whole input, with its properties being the different input parameters (`input.id`, `input.market` and `input.limit`). Each variable can contain the following fields:
 
@@ -68,7 +68,7 @@ Each program point begins with the specification of its name (line 1) followed b
 
 * **array \<dim\>:** Number of dimensions of the array. Its value can be either 1 if the variable is an array, and 0 otherwise. The default value is 0.
 
-![Example of EXIT program point (first nesting level)](https://i.imgur.com/2gComZ4.png)
+![Example of EXIT program point (first nesting level)](https://github.com/user-attachments/assets/f9234eb0-99bd-44ff-949b-5f8952842871)
 
 The Listing above shows the program point that specifies the format of the API output when it returns a 200 code. The EXIT program points are numbered (line 1) and labeled as subexit (line 2). This is because, in other programming languages, a method may have several exits on different lines, which Daikon joins when reporting invariants.
 
@@ -82,7 +82,7 @@ The second variable, the one that defines the array elements, is declared as an 
 
 Using only the hashcode of the elements of arrays of objects, no invariants related to these objects can be extracted, except those related to the size of the array, such as `input.limit >= size(return.items[])`. For this reason, a new program point is defined whose variables are the properties of the object type that compose it.
 
-![Second EXIT nesting level](https://i.imgur.com/FxMbau4.png)
+![Second EXIT nesting level](https://github.com/user-attachments/assets/28740d6d-0874-4e18-8393-ebd61ed0a419)
 
 Note that the nesting hierarchy is represented using the “&” character as a separator to distinguish the different nesting levels (line 1). This program point contains two arrays, one of objects (lines 9-19) and one of strings (lines 20-30). Although it will be necessary to define a new nesting level (`200&items&artists`) for the array of objects, this will not occur with the array of strings, since the elements that compose it can be represented in a data trace file without resorting to a new nesting level.
 
@@ -91,7 +91,7 @@ In addition to these array-type properties, the Listing above also contains a ne
 ## Generation of data trace file
 A data trace file contains the values assigned to each of the program variables (each of them belonging to a program point previously defined in the declaration file) throughout its execution. The Listing below contains a fragment of a data trace file corresponding to an input program point. As in the declaration file, the ENTER program points of the same test case will be identical, differing only by their name (line 1).
 
-![ENTER data trace](https://i.imgur.com/oMACfrB.png)
+![ENTER data trace](https://github.com/user-attachments/assets/aab5f0fa-3fc6-4009-8322-4b0b72a5953a)
 
 Each representation of a program point in a data trace file has the following components:
 
@@ -107,19 +107,18 @@ Each representation of a program point in a data trace file has the following co
 
 The Listing below shows the structure that the complete data trace file will have for the running example, composed by a single test case. Note that each EXIT must be accompanied by its corresponding ENTER and that the same pair of inputs and outputs may be repeated in the same test if there is more than one element within an array of objects, as is the case for elements of type artist (lines 13-22).
 
-![Structure of the data trace file](https://i.imgur.com/yNsaWvr.png)
+![Structure of the data trace file](https://github.com/user-attachments/assets/b259e4eb-9a69-47e7-bef1-f5ae198cd13a)
 
 The Listing below shows the value of the EXIT program point for the first nesting level of the response. As in the declaration file, when declaring an EXIT program point it is necessary to include the input variables at the beginning again.
 
-![First data trace EXIT nesting level](https://i.imgur.com/Y8Uec0e.png)
+![First data trace EXIT nesting level](https://github.com/user-attachments/assets/2fcd2596-42fa-4bb8-a9d8-1ee70379ebf8)
 
 In addition to two primitive variables (`return.total` and `return.href`), this EXIT contains a property of type array of objects (`return.items`), which is represented by two variables, an object type variable  acting as pointer represented by a hashcode (lines 13-15) and the variable containing the array elements, represented in this case by hashcodes (lines 16-18).
 
 Next, a pair of program points (an ENTER and an EXIT) will be added for each element of the object array, as `return.items` contains only one element, only one ENTER and one EXIT will be generated, the latter represented in the Listing below. This program point contains the nested object `return.linked.linked_from` (lines 31-39), the array of objects `return.artists` (lines 7-12), and the array of strings `return.available.markets` (lines 13-18). In the case of `return.available.markets`, since it is an array with primitive elements, it is not necessary to define a new nesting level to detect invariants (such as `All the elements of return.markets have length 2`).
 
-![Second data trace EXIT nesting level](https://i.imgur.com/lreisdM.png)
+![Second data trace EXIT nesting level](https://github.com/user-attachments/assets/1278e3aa-7396-45bf-b4ed-088110a92ec3)
 
 Finally, two pairs of ENTER and EXIT will be generated, one for each element of `return.artists`.
 
-![Third data trace EXIT nesting level](https://i.imgur.com/z7rmJrn.png)
-
+![Third data trace EXIT nesting level](https://github.com/user-attachments/assets/720d3e68-18df-41dc-bea7-c5b0ffe21526)
