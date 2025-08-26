@@ -57,11 +57,11 @@ invariants of the arithmetic comparison category as the cause of 3 out of every 
 false positives were invariants comparing two independent output properties. For example, the invariant 
 `return.duration_ms > size(return.artists[])` states that the duration of a song in milliseconds should always be 
 greater than the number of artists in the song. While this may be true in most cases, it clearly does not represent the 
-expected API behaviour and is considered a false positive. Finding counterexamples to automatically rule out these false 
+expected API behavior and is considered a false positive. Finding counterexamples to automatically rule out these false 
 positives is extremely unlikely, and the number of reported false positives can become unbearable if the API has several 
 numerical response fields.
 
-To address this, AGORA integrates a novel heuristic to minimize false positives derived from arithmetic comparisons 
+To address this, AGORA+ integrates a novel heuristic to minimize false positives derived from arithmetic comparisons 
 based on the following observation: parameters with a different value range are unlikely to be related. In the previous 
 example, for instance, the duration of a song in milliseconds may oscillate in the order of thousands, whereas the 
 number of artists of a song may vary from 1 to around 10. 
